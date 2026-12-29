@@ -1,0 +1,14 @@
+---
+interface Props {
+  number: string | number;
+}
+
+const { number } = Astro.props;
+---
+
+<div class="bg-tintblue4 p-5 mb-4 relative">
+  <slot />
+  <div class="w-7 h-7 rounded-full bg-primaryblue p-2 font-semibold flex items-center justify-center text-white absolute right-0 top-0">
+    {number}
+  </div>
+</div>

@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.goto('http://localhost:4321/works/casestudy', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1000);
+const credits = await page.evaluate(() => [...document.querySelectorAll('p')].filter((x) => (x.textContent||'').includes('Designed by')).map((x) => x.textContent.trim()));
+console.log('footer credits:', JSON.stringify(credits));
+await ctx.close();
+await browser.close();

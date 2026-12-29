@@ -1,0 +1,23 @@
+---
+import AnchorTag from './AnchorTag.astro';
+---
+
+<footer class="mb-16 -mt-10" transition:persist="work-footer">
+  <div class="credit-reveal flex items-center justify-center gap-4 p-5">
+    <p class="text-sm">
+      Designed by{' '}
+      <AnchorTag
+        classname="font-semibold underline"
+        text="Isaac"
+        link="https://twitter.com/dareytemy"
+      />
+      , built by{' '}
+      <AnchorTag
+        classname="font-semibold underline"
+        text="Oluwatoyin"
+        link="https://techiebaker.vercel.app/"
+      />{' '}
+      (techie baker)
+    </p>
+  </div>
+</footer>

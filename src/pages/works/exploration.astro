@@ -1,0 +1,13 @@
+---
+import SharedLayout from '../../layouts/SharedLayout.astro';
+import Exploration from '../../islands/Exploration.tsx';
+import { personSchema } from '../../data/jsonld';
+---
+
+<SharedLayout
+  title="UI Explorations — Isaac AKINYEMI"
+  description="UI explorations by Isaac AKINYEMI, a Digital Product (UX) Designer based in Lagos, Nigeria."
+  jsonLd={[personSchema]}
+>
+  <Exploration client:idle />
+</SharedLayout>

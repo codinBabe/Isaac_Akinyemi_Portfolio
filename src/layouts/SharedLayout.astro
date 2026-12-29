@@ -1,0 +1,58 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../islands/Header.tsx';
+import HeaderLarge from '../islands/HeaderLarge.tsx';
+import Aside from '../islands/Aside.tsx';
+import WorkNav from '../islands/WorkNav.tsx';
+import Footer from '../components/Footer.astro';
+import WorkFooter from '../components/WorkFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, ogType, ogImage, noindex, jsonLd } = Astro.props;
+const pathname = Astro.url.pathname;
+const isWorksPage = pathname.startsWith('/works');
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType={ogType}
+  ogImage={ogImage}
+  noindex={noindex}
+  jsonLd={jsonLd}
+>
+  <Header client:idle pathname={pathname} transition:persist="header" />
+  <div class="lg:flex">
+    <aside class="lg:w-1/3">
+      <Aside client:idle isWorksPage={isWorksPage} transition:persist="aside" />
+    </aside>
+    {isWorksPage && (
+      <WorkNav client:idle pathname={pathname} transition:persist="worknav" />
+    )}
+    <div class="lg:w-2/3 bg-tintblue5">
+      <HeaderLarge client:idle pathname={pathname} transition:persist="header-large" />
+      <main
+        class={`container mx-auto p-5 lg:p-12 ${isWorksPage ? 'mt-32' : 'mt-8'}`}
+      >
+        {
+          isWorksPage && (
+            <p class="text-sm">Click on any card to read the case study</p>
+          )
+        }
+        <slot />
+      </main>
+      {!isWorksPage && <Footer />}
+    </div>
+  </div>
+  <div class="lg:hidden">
+    <WorkFooter />
+  </div>
+</BaseLayout>

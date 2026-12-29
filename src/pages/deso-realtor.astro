@@ -1,0 +1,240 @@
+---
+import CaseStudyLayout from '../layouts/CaseStudyLayout.astro';
+import SectionLayout from '../components/SectionLayout.astro';
+import ProjectImage from '../components/case-study/ProjectImage.astro';
+import TheEnd from '../components/TheEnd.astro';
+import RelatedProject from '../components/RelatedProject.astro';
+import { desoProjects } from '../data/projects';
+import { deso } from '../data/deso';
+import { creativeWorkSchema } from '../data/jsonld';
+---
+
+<CaseStudyLayout
+  title="Deso Realtor — Isaac AKINYEMI"
+  description="Deso Realtor Website — a case study by Isaac AKINYEMI."
+  ogType="article"
+  jsonLd={[
+    creativeWorkSchema({
+      name: 'Deso Realtor Website',
+      description: 'Deso Realtor Website — a case study by Isaac AKINYEMI.',
+      path: '/deso-realtor',
+    }),
+  ]}
+>
+  <SectionLayout className="mt-16">
+    <p class="text-sm mt-6">REAL PROJECT - Website design</p>
+    <h2 class="font-grotesque text-3xl lg:text-5xl">
+      <span class="text-secrealtor">Deso Realtor</span> Website
+    </h2>
+    <div class="flex flex-wrap items-start gap-2 text-sm mt-2 mb-6">
+      <p class="bg-tintblue2 rounded-full py-[2px] px-2 whitespace-nowrap">
+        PropTech
+      </p>
+      <p class="bg-tintblue2 rounded-full py-[2px] px-2 whitespace-nowrap">
+        UX Design
+      </p>
+      <p class="bg-tintblue2 rounded-full py-[2px] px-2 whitespace-nowrap">
+        UI Design
+      </p>
+    </div>
+    <div class="w-full h-[480px] bg-[#D4D4D4] border rounded-lg mb-6 p-2">
+      <iframe
+        src="https://drive.google.com/file/d/1j7GtpSVtGQ1YoIOGebG1xSk1RHRVIyLa/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        class="rounded-lg"
+      ></iframe>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-8 lg:gap-12">
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">Project goal</h2>
+        Redesign of the Deso Realtor&rsquo;s website, giving it stronger visuals
+        and making it responsive across various platforms.
+      </div>
+
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">My design process</h2>
+        <div class="flex flex-wrap items-center lg:justify-between gap-4">
+          <div class="flex items-start gap-2">
+            <b>#1</b>
+            <p>Understand</p>
+          </div>
+          <div class="flex items-start gap-2">
+            <b>#2</b>
+            <p>Analyse</p>
+          </div>
+          <div class="flex items-start gap-2">
+            <b>#3</b>
+            <p>Design</p>
+          </div>
+          <div class="flex items-start gap-2">
+            <b>#4</b>
+            <p>Test</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">User Research</h2>
+        <p>
+          I engaged in stakeholder workshops and desk research of other
+          competitors to understand the need.
+        </p>
+        <div class="bg-tintblue2 p-4 mt-4">
+          <ol class="list-decimal list-outside space-y-1 pl-6 text-base">
+            <li>How sales are currently done.</li>
+            <li>Audit of direct and indirect competitors&rsquo; websites.</li>
+            <li>The image and personality of the company.</li>
+            <li>The company&rsquo;s unique selling point.</li>
+            <li>The company&rsquo;s core values.</li>
+            <li>The vision and mission of the company.</li>
+            <li>Why the owner started the company.</li>
+            <li> The long-term goals and projections for the company.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">Research findings</h2>
+        <p>The following were the insights generated from the user research:</p>
+        <div class="mt-4">
+          <ol class="list-decimal list-outside space-y-1 pl-6 text-base">
+            <li>The company operates in Dubai (UAE).</li>
+            <li>
+              The company thrives on the integrity and trust of its previous
+              customers.
+            </li>
+            <li>Values excellence, transparency, and innovation.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">Homepage</h2>
+        <div class="bg-tintblue4 border-2 border-tintblue1 p-4 rounded-xl mt-4">
+          <div class="lg:hidden">
+            <div class="flex flex-col gap-5">
+              <ProjectImage src={deso.homeDesktop1} alt="hero" />
+              <ProjectImage src={deso.homeDesktop2} alt="hero" />
+              <ProjectImage src={deso.homeDesktop3} alt="hero" />
+              <ProjectImage src={deso.homeDesktop4} alt="hero" />
+            </div>
+            <div class="flex items-center flex-wrap gap-5 mt-6">
+              <ProjectImage src={deso.homeMobile3} alt="hero" />
+              <ProjectImage src={deso.homeMobile2} alt="hero" />
+              <ProjectImage src={deso.homeMobile1} alt="hero" />
+            </div>
+          </div>
+          <div class="hidden lg:flex flex-col">
+            <div class="flex items-start gap-x-5">
+              <ProjectImage
+                src={deso.homeDesktop1}
+                alt="hero"
+                className="w-4/5"
+              />
+              <ProjectImage
+                src={deso.homeMobile3}
+                alt="hero"
+                className="w-1/5"
+              />
+            </div>
+            <div class="flex items-start gap-x-5">
+              <div class="w-4/5 flex flex-col gap-y-4 -mt-96">
+                <ProjectImage
+                  src={deso.homeDesktop2}
+                  alt="hero"
+                  className="w-full"
+                />
+                <ProjectImage
+                  src={deso.homeDesktop3}
+                  alt="hero"
+                  className="w-full"
+                />
+              </div>
+              <ProjectImage
+                src={deso.homeMobile2}
+                alt="hero"
+                className="w-1/5"
+              />
+            </div>
+
+            <div class="flex items-start gap-x-5">
+              <ProjectImage
+                src={deso.homeDesktop4}
+                alt="hero"
+                className="w-4/5"
+              />
+              <ProjectImage
+                src={deso.homeMobile1}
+                alt="hero"
+                className="w-1/5 -mt-44"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">Rent</h2>
+        <div class="bg-tintblue4 border-2 border-tintblue1 p-4 rounded-xl mt-4">
+          <div class="flex flex-col gap-5 lg:hidden">
+            <ProjectImage src={deso.rentDesktop} alt="hero" />
+            <ProjectImage src={deso.rentMobile} alt="hero" />
+          </div>
+          <div class="hidden lg:flex items-start gap-5">
+            <ProjectImage src={deso.rentDesktop} alt="hero" className="w-4/5" />
+            <ProjectImage src={deso.rentMobile} alt="hero" className="w-1/5" />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">Search Result</h2>
+        <div class="bg-tintblue4 border-2 border-tintblue1 p-4 rounded-xl mt-4">
+          <div class="flex flex-col gap-5 lg:hidden">
+            <ProjectImage src={deso.searchDesktop} alt="hero" />
+            <ProjectImage src={deso.searchMobile} alt="hero" />
+          </div>
+
+          <div class="hidden lg:flex items-start gap-5">
+            <ProjectImage
+              src={deso.searchDesktop}
+              alt="hero"
+              className="w-4/5"
+            />
+            <ProjectImage
+              src={deso.searchMobile}
+              alt="hero"
+              className="w-1/5"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-grotesque text-2xl mb-2">A property page</h2>
+        <div class="bg-tintblue4 border-2 border-tintblue1 p-4 rounded-xl mt-4">
+          <div class="flex flex-col gap-5 lg:hidden">
+            <ProjectImage src={deso.propertyDesktop} alt="hero" />
+            <ProjectImage src={deso.propertyMobile} alt="hero" />
+          </div>
+
+          <div class="hidden lg:flex items-start gap-5">
+            <ProjectImage
+              src={deso.propertyDesktop}
+              alt="hero"
+              className="w-4/5"
+            />
+            <ProjectImage
+              src={deso.propertyMobile}
+              alt="hero"
+              className="w-1/5"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <TheEnd />
+    <RelatedProject projects={desoProjects} />
+  </SectionLayout>
+</CaseStudyLayout>

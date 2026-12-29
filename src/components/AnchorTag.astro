@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+  link: string;
+  classname?: string;
+}
+
+const { text, link, classname = '' } = Astro.props;
+---
+
+<a class={classname} href={link} target="_blank" rel="noreferrer">
+  {text}
+</a>
