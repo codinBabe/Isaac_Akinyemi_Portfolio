@@ -26,8 +26,4 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# SVG optimisation backup (recoverable originals)
-src/assets-backup/
-
-# QA screenshot artifacts (retain report.json + docs as baseline)
-docs/rebuild/screenshots/*.png
+.vscode/
