@@ -1,0 +1,58 @@
+---
+import SharedLayout from '../../layouts/SharedLayout.astro';
+import WorkLink from '../../components/WorkLink.astro';
+import { workImages } from '../../data/assets';
+import { personSchema } from '../../data/jsonld';
+
+const items = [
+  {
+    to: "/toyin's-portfolio",
+    src: workImages.toyin,
+    title: 'REAL PROJECT - Website design',
+    description: 'Toyin OREDEIN Portfolio Design',
+    tag1: 'User Research',
+    tag2: 'UX Design',
+    tag3: 'UI Design',
+  },
+  {
+    to: '/deso-realtor',
+    src: workImages.deso,
+    title: 'REAL PROJECT - Website design',
+    description: 'Deso Realtor Website',
+    tag1: 'User Research',
+    tag2: 'UX Design',
+    tag3: 'UI Design',
+  },
+  {
+    to: '/building-band',
+    src: workImages.buildingBand,
+    title: 'REAL PROJECT - Website design',
+    description: 'Building Band',
+    tag1: 'User Research',
+    tag2: 'UX Design',
+    tag3: 'UI Design',
+  },
+];
+---
+
+<SharedLayout
+  title="Website Design — Isaac AKINYEMI"
+  description="Website design projects by Isaac AKINYEMI, a Digital Product (UX) Designer based in Lagos, Nigeria."
+  jsonLd={[personSchema]}
+>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+    {
+      items.map((item) => (
+        <WorkLink
+          to={item.to}
+          src={item.src}
+          title={item.title}
+          description={item.description}
+          tag1={item.tag1}
+          tag2={item.tag2}
+          tag3={item.tag3}
+        />
+      ))
+    }
+  </div>
+</SharedLayout>

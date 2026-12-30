@@ -1,8 +1,8 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "destination": "/works/casestudy", "permanent": true },
+    { "source": "/works", "destination": "/works/casestudy", "permanent": true }
   ]
 }

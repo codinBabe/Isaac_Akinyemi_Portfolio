@@ -1,0 +1,20 @@
+---
+import SharedLayout from '../layouts/SharedLayout.astro';
+import AboutContent from '../islands/AboutContent.tsx';
+import GoBack from '../islands/GoBack.tsx';
+import { personSchema } from '../data/jsonld';
+---
+
+<SharedLayout
+  title="About — Isaac AKINYEMI"
+  description="Isaac AKINYEMI is a Digital Product (UX) Designer based in Lagos, Nigeria, passionate about creating user-friendly and accessible digital products."
+  ogType="profile"
+  jsonLd={[personSchema]}
+>
+  <section
+    class="border-b border-b-tintblue1 lg:hidden fixed top-0 left-0 w-full z-20 p-3 bg-tintblue5"
+  >
+    <GoBack client:idle />
+  </section>
+  <AboutContent client:idle />
+</SharedLayout>

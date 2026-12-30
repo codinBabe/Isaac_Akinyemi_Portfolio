@@ -1,0 +1,11 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+const { src, alt, className = '' } = Astro.props;
+---
+
+<img loading="lazy" decoding="async" alt={alt} src={src} class={className} />

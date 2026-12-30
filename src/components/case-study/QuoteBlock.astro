@@ -1,0 +1,20 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  nameClass: string;
+  quoteMarkWeight?: 'bold' | 'black';
+}
+
+const { quote, name, nameClass, quoteMarkWeight = 'bold' } = Astro.props;
+---
+
+<span
+  class={`text-[4rem] text-tintblue1 ${
+    quoteMarkWeight === 'black' ? 'font-black' : 'font-bold'
+  } italic`}
+>
+  &ldquo;
+</span>
+<p class="text-lg font-medium -mt-10 mb-2">{quote}</p>
+<p class={nameClass}>{name}</p>

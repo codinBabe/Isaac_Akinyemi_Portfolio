@@ -1,0 +1,13 @@
+---
+interface Props {
+  value: string;
+  label: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="bg-tintblue4 w-40 h-40 rounded-full flex flex-col items-center justify-center">
+  <p class="font-bold text-[40px] leading-10">{value}</p>
+  <p>{label}</p>
+</div>

@@ -1,0 +1,80 @@
+---
+import AnimatedSubTitle from '../islands/AnimatedSubTitle.tsx';
+import AnimatedContainer from '../islands/AnimatedContainer.tsx';
+import AnchorTag from './AnchorTag.astro';
+
+const pathname = Astro.url.pathname;
+const hideFooter = pathname === '/about' || pathname === '/resume';
+const midWidth = pathname !== '/about' && pathname !== '/resume';
+---
+
+<footer
+  class={`w-full mx-auto p-5 ${midWidth ? 'lg:w-3/5' : 'lg:px-12'} -mt-12`}
+  transition:persist="footer"
+>
+  <div class="border-t-2 border-t-tintblue1 mb-12 lg:mb-2">
+    <div class="mt-8">
+      <AnimatedSubTitle
+        client:load
+        text="Contact Isaac"
+        classname="font-grotesque text-[22px] leading-[24.2px]"
+      />
+      <AnimatedContainer client:load>
+        <div class="flex flex-col lg:flex-row gap-4 -mt-3">
+          <AnchorTag
+            classname="underline text-base font-intertight"
+            text="dareytemy@gmail.com"
+            link="mailto:dareytemy@gmail.com"
+          />
+          <AnchorTag
+            classname="underline text-base font-intertight"
+            text="linkedin.com/isaac-akinyemi"
+            link="https://www.linkedin.com/in/isaac-akinyemi"
+          />
+          <AnchorTag
+            classname="underline text-base font-intertight"
+            text="twitter.com/dareytemy"
+            link="https://twitter.com/dareytemy"
+          />
+        </div>
+      </AnimatedContainer>
+    </div>
+    <div>
+      <AnimatedSubTitle
+        client:load
+        text="Quick links"
+        classname="font-grotesque text-[22px] leading-[24.2px]"
+      />
+      <AnimatedContainer client:load>
+        <div class="flex gap-4 -mt-3">
+          <a href="/works/casestudy" class="underline text-base font-intertight">
+            All works
+          </a>
+          <a href="/about" class="underline text-base font-intertight">
+            About
+          </a>
+          <a href="/resume" class="underline text-base font-intertight">
+            Resume
+          </a>
+        </div>
+      </AnimatedContainer>
+    </div>
+    <div class={`credit-reveal flex items-center gap-4 ${hideFooter ? 'hidden' : 'block'}`}>
+      <p class="text-sm">
+        Designed by{' '}
+        <AnchorTag
+          classname="font-semibold underline"
+          text="Isaac"
+          link="https://twitter.com/dareytemy"
+        />
+        , built by{' '}
+        <AnchorTag
+          classname="font-semibold underline"
+          text="Oluwatoyin"
+          link="https://techiebaker.vercel.app/"
+        />{' '}
+        (techie baker)
+      </p>
+    </div>
+  </div>
+</footer>
