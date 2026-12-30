@@ -117,11 +117,11 @@ Configured for **Vercel** static deployment:
   `trailingSlash: 'never'`, Vercel adapter).
 - **Canonical URL**: `https://isaac-akinyemi-portfolio.vercel.app`.
 
-> **Deployment caution:** this repository has been verified with a **local
+<!-- > **Deployment caution:** this repository has been verified with a **local
 > static build and preview only**. A real Vercel preview/production deployment
 > has **not** been performed or verified. To deploy, use `vercel` (preview)
 > with the repository root as the project root — do **not** use `--prod`
-> without separate review.
+> without separate review. -->
 
 ## SEO and performance implementation
 
